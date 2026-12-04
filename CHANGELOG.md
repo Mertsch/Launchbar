@@ -5,6 +5,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [6.0.0] - 2026-12-05
+### Changed
+- Switched to Fluent UI design (from Aero).
+
 ## [5.6.0] - 2026-12-04
 ### Changed
 - Upgrade to .NET 11.0, requires the [.NET Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/11.0/runtime) to run.

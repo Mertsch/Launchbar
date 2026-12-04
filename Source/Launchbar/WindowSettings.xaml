@@ -289,7 +289,7 @@
                                 <TextBox Text="{Binding Path=SelectedProgram.Path, UpdateSourceTrigger=PropertyChanged}"
                                          IsEnabled="{Binding Path=IsProgram, Mode=OneWay}">
                                     <TextBox.Style>
-                                        <Style TargetType="{x:Type TextBox}">
+                                        <Style TargetType="{x:Type TextBox}" BasedOn="{StaticResource {x:Type TextBox}}">
                                             <Style.Triggers>
                                                 <DataTrigger Binding="{Binding Path=IsProgram, Mode=OneWay}" Value="true">
                                                     <Setter Property="Background" Value="Tomato"/>
@@ -335,10 +335,25 @@
                         </Grid>
                     </GroupBox>
 
-                    <TreeView Grid.Column="0" Grid.Row="1" AllowDrop="True" Drop="treeViewDrop"
-                              SelectedItemChanged="treeViewEntriesSelectedItemChanged"
-                              ItemsSource="{Binding Source={x:Static p:Settings.Default}, Path=Menu.Entries}"
-                              Margin="0,3,3,0">
+                    <Grid Grid.Column="0" Grid.Row="1">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition/>
+                        </Grid.RowDefinitions>
+                        <DockPanel Grid.Row="0" Margin="2,2,2,6" LastChildFill="True">
+                            <TextBlock DockPanel.Dock="Right"
+                                       Foreground="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}"
+                                       FontSize="11"
+                                       Text="Select to edit"/>
+                            <TextBlock FontWeight="SemiBold" Text="Menu entries"/>
+                        </DockPanel>
+                        <Border Grid.Row="1" Margin="0,0,3,0" Padding="4"
+                                Background="{DynamicResource {x:Static SystemColors.WindowBrushKey}}"
+                                BorderBrush="{DynamicResource {x:Static SystemColors.ControlLightBrushKey}}"
+                                BorderThickness="1" CornerRadius="4">
+                            <TreeView AllowDrop="True" Drop="treeViewDrop"
+                                      SelectedItemChanged="treeViewEntriesSelectedItemChanged"
+                                      ItemsSource="{Binding Source={x:Static p:Settings.Default}, Path=Menu.Entries}">
                         <FrameworkElement.Resources>
                             <!--TreeViewItem templates-->
                             <ControlTemplate x:Key="TemplateProgram" d:DataContext="{x:Static lb:Design.Program}">
@@ -417,7 +432,9 @@
                                                       SettingsStyle="{StaticResource StyleSettings}"
                                                       ExitStyle="{StaticResource StyleExit}"/>
                         </TreeView.ItemContainerStyleSelector>
-                    </TreeView>
+                            </TreeView>
+                        </Border>
+                    </Grid>
 
                     <StackPanel Grid.Row="1" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center">
                         <FrameworkElement.Resources>

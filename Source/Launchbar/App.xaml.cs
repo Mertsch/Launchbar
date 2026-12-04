@@ -60,6 +60,9 @@ public sealed partial class App : Application, IDisposable
     /// </summary>
     public App()
     {
+#pragma warning disable WPF0001 // We want to use fluent Design.
+        this.ThemeMode = ThemeMode.System;
+#pragma warning restore WPF0001
         this.InitializeComponent();
 
         #region Make sure that only one instance of the application is running at any given time.

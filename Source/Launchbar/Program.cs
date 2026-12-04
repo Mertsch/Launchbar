@@ -118,7 +118,7 @@ public sealed class Program : MenuEntryAdvanced, ICommand
             {
                 UseShellExecute = true,
                 FileName = this.pathAbsolute,
-                Arguments = this.arguments
+                Arguments = this.arguments,
             };
 
         string? workingDir = System.IO.Path.GetDirectoryName(this.pathAbsolute);
