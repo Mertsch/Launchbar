@@ -5,7 +5,8 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="d"
     xmlns:lb="clr-namespace:Launchbar"
     xmlns:shapes="clr-namespace:Launchbar.Shapes"
-    xmlns:p="clr-namespace:Launchbar.Properties">
+    xmlns:p="clr-namespace:Launchbar.Properties"
+    xmlns:s="clr-namespace:System;assembly=System.Runtime">
 
     <Application.Resources>
         <ResourceDictionary>
@@ -14,6 +15,8 @@
                 <ResourceDictionary Source="pack://application:,,,/MarkdownWPF;component/Themes/MarkdownDefaultTheme.xaml"/>
             </ResourceDictionary.MergedDictionaries>
 
+            <s:Double x:Key="ApplicationFontSize">12</s:Double>
+            <s:Double x:Key="GroupBoxHeaderFontSize">14</s:Double>
             <SolidColorBrush x:Key="BarBrush" Color="Red" Opacity="{Binding Source={x:Static p:Settings.Default}, Path=BarOpacity, Mode=OneWay}"/>
 
             <Style TargetType="{x:Type Hyperlink}">
@@ -23,7 +26,7 @@
             <Style x:Key="StyleIcon" TargetType="{x:Type FrameworkElement}">
                 <Setter Property="Width" Value="24"/>
                 <Setter Property="Height" Value="24"/>
-                <Setter Property="Margin" Value="0,1"/>
+                <Setter Property="Margin" Value="0"/>
             </Style>
 
             <!--MenuItem icon templates-->
@@ -133,7 +136,7 @@
             <!--This template is used programmatically.-->
             <ContextMenu x:Key="ContextMenuTemplate" KeyDown="contextMenuKeyDown" Margin="1"
                          ItemsSource="{Binding Source={x:Static p:Settings.Default}, Path=Menu.Entries}"
-                         MinWidth="125" MinHeight="25"
+                         MinWidth="100" MinHeight="20" FontSize="{StaticResource ApplicationFontSize}"
                          ItemContainerStyleSelector="{DynamicResource MenuItemStyleSelector}">
                 <ContextMenu.LayoutTransform>
                     <ScaleTransform ScaleX="{Binding Source={x:Static p:Settings.Default}, Path=ContextMenuScale}"

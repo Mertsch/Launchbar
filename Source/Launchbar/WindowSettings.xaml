@@ -12,7 +12,7 @@
 
     Title="Launchbar Settings"
     MinHeight="550" MinWidth="400" Height="600" Width="450"
-    Icon="Resources/Settings.ico"
+    Icon="Resources/Settings.ico" FontSize="{StaticResource ApplicationFontSize}"
     DataContext="{Binding RelativeSource={x:Static RelativeSource.Self}, Mode=OneTime}"
     Hyperlink.RequestNavigate="requestNavigateHyperlink">
 
@@ -29,13 +29,10 @@
                 </Style>
             </TabControl.Resources>
             <TabItem Header="General">
-                <StackPanel>
+                <StackPanel Margin="10,0">
                     <FrameworkElement.Resources>
                         <Style TargetType="{x:Type TextBlock}" BasedOn="{StaticResource {x:Type TextBlock}}">
                             <Setter Property="VerticalAlignment" Value="Center"/>
-                        </Style>
-                        <Style TargetType="{x:Type GroupBox}" BasedOn="{StaticResource {x:Type GroupBox}}">
-                            <Setter Property="Margin" Value="3"/>
                         </Style>
                     </FrameworkElement.Resources>
 
@@ -48,13 +45,21 @@
                             <Style TargetType="{x:Type StackPanel}">
                                 <Setter Property="HorizontalAlignment" Value="Center"/>
                                 <Setter Property="VerticalAlignment" Value="Center"/>
-                                <Setter Property="Margin" Value="3"/>
+                                <Setter Property="Margin" Value="0"/>
                             </Style>
                             <Style TargetType="{x:Type CheckBox}" BasedOn="{StaticResource {x:Type CheckBox}}">
                                 <Setter Property="HorizontalAlignment" Value="Center"/>
-                                <Setter Property="Margin" Value="3"/>
+                                <Setter Property="VerticalAlignment" Value="Center"/>
+                                <Setter Property="Margin" Value="0"/>
+                                <Setter Property="Padding" Value="0"/>
+                                <Setter Property="MinWidth" Value="0"/>
+                                <Setter Property="MinHeight" Value="0"/>
                             </Style>
-                            <Style TargetType="{x:Type shapes:ShapeMonitor}">
+                            <Style TargetType="{x:Type TextBlock}">
+                                <Setter Property="HorizontalAlignment" Value="Center"/>
+                                <Setter Property="VerticalAlignment" Value="Center"/>
+                            </Style>
+                            <Style x:Key="ShapeMonitorStyle" TargetType="{x:Type UserControl}">
                                 <Setter Property="Width" Value="40"/>
                                 <Setter Property="Height" Value="40"/>
                                 <Setter Property="Margin" Value="10"/>
@@ -62,118 +67,103 @@
                         </FrameworkElement.Resources>
 
                         <GroupBox Header="Layout (primary screen)">
-                            <Grid>
+                            <Grid HorizontalAlignment="Center">
                                 <Grid.ColumnDefinitions>
-                                    <ColumnDefinition/>
-                                    <ColumnDefinition/>
-                                    <ColumnDefinition/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
                                 </Grid.ColumnDefinitions>
                                 <Grid.RowDefinitions>
-                                    <RowDefinition/>
-                                    <RowDefinition/>
-                                    <RowDefinition/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
                                 </Grid.RowDefinitions>
 
                                 <StackPanel Grid.Row="1" Grid.Column="0" Orientation="Horizontal">
                                     <TextBlock Text="Left"/>
-                                    <CheckBox IsChecked="{Binding Source={x:Static p:Settings.Default}, Path=BarLeft}"/>
+                                    <CheckBox Margin="4,0,0,0" MinWidth="0" MinHeight="0"
+                                              IsChecked="{Binding Source={x:Static p:Settings.Default}, Path=BarLeft}"/>
                                 </StackPanel>
 
                                 <StackPanel Grid.Row="0" Grid.Column="1">
                                     <TextBlock Text="Top"/>
-                                    <CheckBox IsChecked="{Binding Source={x:Static p:Settings.Default}, Path=BarTop}"/>
+                                    <CheckBox Margin="0,4,0,0" MinWidth="0" MinHeight="0"
+                                              IsChecked="{Binding Source={x:Static p:Settings.Default}, Path=BarTop}"/>
                                 </StackPanel>
 
                                 <StackPanel Grid.Row="1" Grid.Column="2" Orientation="Horizontal">
-                                    <CheckBox IsChecked="{Binding Source={x:Static p:Settings.Default}, Path=BarRight}"/>
-                                    <TextBlock Text="Right"/>
+                                    <CheckBox MinWidth="0" MinHeight="0"
+                                              IsChecked="{Binding Source={x:Static p:Settings.Default}, Path=BarRight}"/>
+                                    <TextBlock Margin="4,0,0,0" Text="Right"/>
                                 </StackPanel>
 
                                 <StackPanel Grid.Row="2" Grid.Column="1">
-                                    <CheckBox IsChecked="{Binding Source={x:Static p:Settings.Default}, Path=BarBottom}"/>
-                                    <TextBlock Text="Bottom"/>
+                                    <CheckBox MinWidth="0" MinHeight="0"
+                                              IsChecked="{Binding Source={x:Static p:Settings.Default}, Path=BarBottom}"/>
+                                    <TextBlock Margin="0,4,0,0" Text="Bottom"/>
                                 </StackPanel>
 
-                                <shapes:ShapeMonitor Grid.Row="1" Grid.Column="1"/>
+                                <shapes:ShapeMonitor Grid.Row="1" Grid.Column="1" Style="{StaticResource ShapeMonitorStyle}"/>
                             </Grid>
                         </GroupBox>
 
-                        <GroupBox Header="Layout (secondary screen)">
-                            <Grid>
+                        <GroupBox Margin="10,0,0,0" Header="Layout (secondary screen)">
+                            <Grid HorizontalAlignment="Center">
                                 <Grid.ColumnDefinitions>
-                                    <ColumnDefinition/>
-                                    <ColumnDefinition/>
-                                    <ColumnDefinition/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
                                 </Grid.ColumnDefinitions>
                                 <Grid.RowDefinitions>
-                                    <RowDefinition/>
-                                    <RowDefinition/>
-                                    <RowDefinition/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
                                 </Grid.RowDefinitions>
 
                                 <StackPanel Grid.Row="1" Grid.Column="0" Orientation="Horizontal">
                                     <TextBlock Text="Left"/>
-                                    <CheckBox IsChecked="{Binding Source={x:Static p:Settings.Default}, Path=BarLeftSecondary}"/>
+                                    <CheckBox Margin="4,0,0,0" MinWidth="0" MinHeight="0"
+                                              IsChecked="{Binding Source={x:Static p:Settings.Default}, Path=BarLeftSecondary}"/>
                                 </StackPanel>
 
                                 <StackPanel Grid.Row="0" Grid.Column="1">
                                     <TextBlock Text="Top"/>
-                                    <CheckBox IsChecked="{Binding Source={x:Static p:Settings.Default}, Path=BarTopSecondary}"/>
+                                    <CheckBox Margin="0,4,0,0" MinWidth="0" MinHeight="0"
+                                              IsChecked="{Binding Source={x:Static p:Settings.Default}, Path=BarTopSecondary}"/>
                                 </StackPanel>
 
                                 <StackPanel Grid.Row="1" Grid.Column="2" Orientation="Horizontal">
-                                    <CheckBox IsChecked="{Binding Source={x:Static p:Settings.Default}, Path=BarRightSecondary}"/>
-                                    <TextBlock Text="Right"/>
+                                    <CheckBox MinWidth="0" MinHeight="0"
+                                              IsChecked="{Binding Source={x:Static p:Settings.Default}, Path=BarRightSecondary}"/>
+                                    <TextBlock Margin="4,0,0,0" Text="Right"/>
                                 </StackPanel>
 
                                 <StackPanel Grid.Row="2" Grid.Column="1">
-                                    <CheckBox IsChecked="{Binding Source={x:Static p:Settings.Default}, Path=BarBottomSecondary}"/>
-                                    <TextBlock Text="Bottom"/>
+                                    <CheckBox MinWidth="0" MinHeight="0"
+                                              IsChecked="{Binding Source={x:Static p:Settings.Default}, Path=BarBottomSecondary}"/>
+                                    <TextBlock Margin="0,4,0,0" Text="Bottom"/>
                                 </StackPanel>
 
-                                <shapes:ShapeMonitor Grid.Row="1" Grid.Column="1"/>
+                                <shapes:ShapeMonitor Grid.Row="1" Grid.Column="1" Style="{StaticResource ShapeMonitorStyle}"/>
                             </Grid>
                         </GroupBox>
                     </StackPanel>
 
-                    <GroupBox Header="Design">
+                    <GroupBox Margin="0" Header="Options">
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto"/>
-                                <ColumnDefinition Width="3"/>
+                                <ColumnDefinition Width="6"/>
                                 <ColumnDefinition/>
-                                <ColumnDefinition Width="3"/>
+                                <ColumnDefinition Width="6"/>
                                 <ColumnDefinition Width="Auto"/>
                             </Grid.ColumnDefinitions>
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="Auto"/>
-                                <RowDefinition Height="3"/>
+                                <RowDefinition Height="0"/>
                                 <RowDefinition Height="Auto"/>
-                            </Grid.RowDefinitions>
-
-                            <TextBlock Grid.Column="0" Grid.Row="0" Text="Bar opacity:"/>
-                            <Slider Grid.Column="2" Grid.Row="0"
-                                    Minimum="0.01" Maximum="1" SmallChange="0.01" LargeChange="0.1"
-                                    TickFrequency="0.1"
-                                    Value="{Binding Source={x:Static p:Settings.Default}, Path=BarOpacity}"/>
-                            <TextBlock Grid.Column="4" Grid.Row="0"
-                                       Text="{Binding Source={x:Static p:Settings.Default}, Path=BarOpacity, Mode=OneWay, StringFormat='{}{0:f2}'}"/>
-
-                            <TextBlock Grid.Column="0" Grid.Row="2" Text="Menu scale:"/>
-                            <Slider Grid.Column="2" Grid.Row="2"
-                                    Minimum="1" Maximum="4" SmallChange="0.01" LargeChange="0.1"
-                                    TickFrequency="0.1"
-                                    Value="{Binding Source={x:Static p:Settings.Default}, Path=ContextMenuScale}"/>
-                            <TextBlock Grid.Column="4" Grid.Row="2"
-                                       Text="{Binding Source={x:Static p:Settings.Default}, Path=ContextMenuScale, Mode=OneWay, StringFormat='{}{0:f2}x'}"/>
-                        </Grid>
-                    </GroupBox>
-
-                    <GroupBox Header="Options">
-                        <Grid Margin="3">
-                            <Grid.RowDefinitions>
-                                <RowDefinition/>
-                                <RowDefinition/>
+                                <RowDefinition Height="0"/>
+                                <RowDefinition Height="Auto"/>
                             </Grid.RowDefinitions>
                             <FrameworkElement.Resources>
                                 <TextDecorationCollection x:Key="HasToolTipDecoration">
@@ -189,8 +179,24 @@
                                 </TextDecorationCollection>
                             </FrameworkElement.Resources>
 
-                            <CheckBox Grid.Row="1" IsChecked="{Binding Source={x:Static p:Settings.Default}, Path=QuickLaunch, Mode=TwoWay}"
-                                      VerticalContentAlignment="Center">
+                            <TextBlock Grid.Column="0" Grid.Row="0" Text="Bar opacity"/>
+                            <Slider Grid.Column="2" Grid.Row="0"
+                                    Minimum="0.01" Maximum="1" SmallChange="0.01" LargeChange="0.1"
+                                    TickFrequency="0.1"
+                                    Value="{Binding Source={x:Static p:Settings.Default}, Path=BarOpacity}"/>
+                            <TextBlock Grid.Column="4" Grid.Row="0"
+                                       Text="{Binding Source={x:Static p:Settings.Default}, Path=BarOpacity, Mode=OneWay, StringFormat='{}{0:f2}'}"/>
+
+                            <TextBlock Grid.Column="0" Grid.Row="2" Text="Menu scale"/>
+                            <Slider Grid.Column="2" Grid.Row="2"
+                                    Minimum="1" Maximum="4" SmallChange="0.01" LargeChange="0.1"
+                                    TickFrequency="0.1"
+                                    Value="{Binding Source={x:Static p:Settings.Default}, Path=ContextMenuScale}"/>
+                            <TextBlock Grid.Column="4" Grid.Row="2"
+                                       Text="{Binding Source={x:Static p:Settings.Default}, Path=ContextMenuScale, Mode=OneWay, StringFormat='{}{0:f2}x'}"/>
+
+                            <CheckBox Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="5" IsChecked="{Binding Source={x:Static p:Settings.Default}, Path=QuickLaunch, Mode=TwoWay}"
+                                      VerticalContentAlignment="Center" Padding="8,0,0,0">
                                 <TextBlock>
                                     <TextBlock.Inlines>
                                         <Run TextDecorations="{StaticResource HasToolTipDecoration}" Text="QuickLaunch"
@@ -202,19 +208,19 @@
                         </Grid>
                     </GroupBox>
 
-                    <GroupBox Header="Tips">
-                        <StackPanel Margin="3">
+                    <GroupBox Margin="0" Header="Tips">
+                        <StackPanel>
                             <BulletDecorator>
                                 <BulletDecorator.Bullet>
                                     <TextBlock Text="&#8226;"/>
                                 </BulletDecorator.Bullet>
-                                <TextBlock TextWrapping="Wrap" Margin="3,0,0,0" Text="You can access Launchbar while this dialog is open, to preview any changes."/>
+                                <TextBlock TextWrapping="Wrap" Margin="4,0,0,0" Text="You can access Launchbar while this dialog is open, to preview any changes."/>
                             </BulletDecorator>
                             <BulletDecorator>
                                 <BulletDecorator.Bullet>
                                     <TextBlock Text="&#8226;"/>
                                 </BulletDecorator.Bullet>
-                                <TextBlock TextWrapping="Wrap" Margin="3,0,0,0" Text="You can always open the settings dialog by pressing CTRL+S in Launchbar."/>
+                                <TextBlock TextWrapping="Wrap" Margin="4,0,0,0" Text="You can always open the settings dialog by pressing CTRL+S in Launchbar."/>
                             </BulletDecorator>
                         </StackPanel>
                     </GroupBox>
@@ -222,7 +228,7 @@
             </TabItem>
 
             <TabItem Header="Menu">
-                <Grid>
+                <Grid Margin="10,0">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
                         <RowDefinition/>
@@ -237,35 +243,35 @@
                         <Grid>
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="Auto"/>
-                                <RowDefinition Height="3"/>
+                                <RowDefinition Height="4"/>
                                 <RowDefinition Height="Auto"/>
-                                <RowDefinition Height="3"/>
+                                <RowDefinition Height="4"/>
                                 <RowDefinition Height="Auto"/>
-                                <RowDefinition Height="3"/>
+                                <RowDefinition Height="4"/>
                                 <RowDefinition Height="Auto"/>
                             </Grid.RowDefinitions>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto"/>
                                 <ColumnDefinition Width="10"/>
                                 <ColumnDefinition Width="Auto"/>
-                                <ColumnDefinition Width="3"/>
+                                <ColumnDefinition Width="4"/>
                                 <ColumnDefinition/>
                             </Grid.ColumnDefinitions>
 
                             <StackPanel Grid.RowSpan="7" VerticalAlignment="Center">
-                                <Button Width="45" Height="45" Margin="0,0,0,10"
+                                <Button Width="Auto" Height="Auto"
                                         Click="buttonChooseIconClick">
                                     <Image Width="32" Height="32"
                                            Source="{Binding Path=SelectedMenuEntryAdvanced.Icon, Mode=OneWay}"/>
                                 </Button>
 
-                                <Button HorizontalAlignment="Center" VerticalAlignment="Center"
+                                <Button Margin="0,6,0,0" HorizontalAlignment="Center" VerticalAlignment="Center"
                                         Click="buttonClearIconClick">
                                     <Button.Style>
-                                        <Style TargetType="{x:Type Button}">
+                                        <Style TargetType="{x:Type Button}" BasedOn="{StaticResource {x:Type Button}}">
                                             <Style.Triggers>
                                                 <DataTrigger Binding="{Binding Path=SelectedMenuEntryAdvanced.IconPath, Mode=OneWay}" Value="{x:Null}">
-                                                    <Setter Property="IsEnabled" Value="false"/>
+                                                    <Setter Property="Visibility" Value="Hidden"/>
                                                 </DataTrigger>
                                             </Style.Triggers>
                                         </Style>
@@ -274,13 +280,13 @@
                                 </Button>
                             </StackPanel>
 
-                            <TextBlock Grid.Column="2" Grid.Row="0" Text="Name:"/>
+                            <TextBlock Grid.Column="2" Grid.Row="0" Text="Name"/>
                             <TextBox x:Name="textBoxName" x:FieldModifier="private"
                                      Grid.Column="4" Grid.Row="0"
                                      Text="{Binding Path=SelectedMenuEntryAdvanced.Text}"
                                      IsEnabled="{Binding Path=IsMenuEntryAdvanced, Mode=OneWay}"/>
 
-                            <TextBlock Grid.Column="2" Grid.Row="2" Text="Path:"/>
+                            <TextBlock Grid.Column="2" Grid.Row="2" Text="Path"/>
                             <Grid Grid.Column="4" Grid.Row="2">
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition/>
@@ -304,19 +310,19 @@
                                         </Style>
                                     </TextBox.Style>
                                 </TextBox>
-                                <Button Grid.Column="1" Margin="3,0,0,0"
+                                <Button Grid.Column="1" Margin="4,0,0,0" VerticalAlignment="Stretch"
                                         ToolTip="Browse for a file or directory."
                                         Click="buttonBrowseClick">
                                     <TextBlock Text="..."/>
                                 </Button>
                             </Grid>
 
-                            <TextBlock Grid.Column="2" Grid.Row="4" Text="Arguments:"/>
+                            <TextBlock Grid.Column="2" Grid.Row="4" Text="Arguments"/>
                             <TextBox Grid.Column="4" Grid.Row="4"
                                      Text="{Binding Path=SelectedProgram.Arguments}"
                                      IsEnabled="{Binding Path=IsProgram, Mode=OneWay}"/>
 
-                            <TextBlock Grid.Column="2" Grid.Row="6" Text="Priority:"/>
+                            <TextBlock Grid.Column="2" Grid.Row="6" Text="Priority"/>
                             <ComboBox Grid.Column="4" Grid.Row="6"
                                       MinWidth="150"
                                       HorizontalAlignment="Left"
@@ -340,106 +346,100 @@
                             <RowDefinition Height="Auto"/>
                             <RowDefinition/>
                         </Grid.RowDefinitions>
-                        <DockPanel Grid.Row="0" Margin="2,2,2,6" LastChildFill="True">
-                            <TextBlock DockPanel.Dock="Right"
-                                       Foreground="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}"
-                                       FontSize="11"
-                                       Text="Select to edit"/>
-                            <TextBlock FontWeight="SemiBold" Text="Menu entries"/>
-                        </DockPanel>
-                        <Border Grid.Row="1" Margin="0,0,3,0" Padding="4"
+                        <TextBlock Grid.Row="0" Text="Menu entries" FontSize="{StaticResource GroupBoxHeaderFontSize}"/>
+                        <Border Grid.Row="1" Margin="0,4,0,0"
                                 Background="{DynamicResource {x:Static SystemColors.WindowBrushKey}}"
                                 BorderBrush="{DynamicResource {x:Static SystemColors.ControlLightBrushKey}}"
                                 BorderThickness="1" CornerRadius="4">
-                            <TreeView AllowDrop="True" Drop="treeViewDrop"
+                            <TreeView Padding="4" AllowDrop="True" Drop="treeViewDrop"
                                       SelectedItemChanged="treeViewEntriesSelectedItemChanged"
                                       ItemsSource="{Binding Source={x:Static p:Settings.Default}, Path=Menu.Entries}">
-                        <FrameworkElement.Resources>
-                            <!--TreeViewItem templates-->
-                            <ControlTemplate x:Key="TemplateProgram" d:DataContext="{x:Static lb:Design.Program}">
-                                <StackPanel Orientation="Horizontal" MinWidth="150">
-                                    <Image Style="{StaticResource StyleIcon}"
-                                           Source="{Binding Path=Icon, Mode=OneWay}"/>
-                                    <TextBlock Text="{Binding Path=Text, Mode=OneWay}"
-                                               Margin="3,0,0,0" VerticalAlignment="Center"/>
-                                </StackPanel>
-                            </ControlTemplate>
-                            <ControlTemplate x:Key="TemplateStandardSubmenu" d:DataContext="{x:Static lb:Design.Submenu}">
-                                <StackPanel Orientation="Horizontal" MinWidth="150">
-                                    <shapes:ShapeFolder Style="{StaticResource StyleIcon}"
-                                                        IsOpen="{Binding Path=IsExpanded, Mode=OneWay}"/>
-                                    <TextBlock Text="{Binding Path=Text, Mode=OneWay}" VerticalAlignment="Center"/>
-                                </StackPanel>
-                            </ControlTemplate>
-                            <ControlTemplate x:Key="TemplateSeparator" d:DataContext="{x:Static lb:Design.Separator}">
-                                <Separator Width="150" Height="10"/>
-                            </ControlTemplate>
-                            <ControlTemplate x:Key="TemplateSettings" d:DataContext="{x:Static lb:Design.Settings}">
-                                <StackPanel Orientation="Horizontal" MinWidth="150">
-                                    <Image Source="{StaticResource ImageSettings}" Style="{StaticResource StyleIcon}"/>
-                                    <TextBlock Text="Settings" VerticalAlignment="Center"/>
-                                </StackPanel>
-                            </ControlTemplate>
-                            <ControlTemplate x:Key="TemplateExit" d:DataContext="{x:Static lb:Design.Exit}">
-                                <StackPanel Orientation="Horizontal" MinWidth="150">
-                                    <shapes:ShapeClose Width="20" Height="20" Margin="2,3"/>
-                                    <TextBlock Text="Exit" VerticalAlignment="Center"/>
-                                </StackPanel>
-                            </ControlTemplate>
+                                <FrameworkElement.Resources>
+                                    <!--TreeViewItem templates-->
+                                    <ControlTemplate x:Key="TemplateProgram" d:DataContext="{x:Static lb:Design.Program}">
+                                        <StackPanel Orientation="Horizontal" MinWidth="150">
+                                            <Image Style="{StaticResource StyleIcon}"
+                                                   Source="{Binding Path=Icon, Mode=OneWay}"/>
+                                            <TextBlock Text="{Binding Path=Text, Mode=OneWay}"
+                                                       Margin="4,0,0,0" VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                    </ControlTemplate>
+                                    <ControlTemplate x:Key="TemplateStandardSubmenu" d:DataContext="{x:Static lb:Design.Submenu}">
+                                        <StackPanel Orientation="Horizontal" MinWidth="150">
+                                            <shapes:ShapeFolder Style="{StaticResource StyleIcon}"
+                                                                IsOpen="{Binding Path=IsExpanded, Mode=OneWay}"/>
+                                            <TextBlock Text="{Binding Path=Text, Mode=OneWay}" VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                    </ControlTemplate>
+                                    <ControlTemplate x:Key="TemplateSeparator" d:DataContext="{x:Static lb:Design.Separator}">
+                                        <Separator Width="150" Height="10"/>
+                                    </ControlTemplate>
+                                    <ControlTemplate x:Key="TemplateSettings" d:DataContext="{x:Static lb:Design.Settings}">
+                                        <StackPanel Orientation="Horizontal" MinWidth="150">
+                                            <Image Source="{StaticResource ImageSettings}" Style="{StaticResource StyleIcon}"/>
+                                            <TextBlock Text="Settings" VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                    </ControlTemplate>
+                                    <ControlTemplate x:Key="TemplateExit" d:DataContext="{x:Static lb:Design.Exit}">
+                                        <StackPanel Orientation="Horizontal" MinWidth="150">
+                                            <shapes:ShapeClose Width="20" Height="20" Margin="2,3"/>
+                                            <TextBlock Text="Exit" VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                    </ControlTemplate>
 
-                            <lb:ElementCreator x:Key="Creator"/>
+                                    <lb:ElementCreator x:Key="Creator"/>
 
-                            <!--TreeViewItem styles-->
-                            <Style x:Key="StyleMenuEntry" TargetType="{x:Type TreeViewItem}" d:DataContext="{x:Static lb:Design.MenuEntry}">
-                                <Setter Property="IsSelected" Value="{Binding Path=IsSelected, Mode=TwoWay}"/>
-                            </Style>
-                            <Style x:Key="StyleProgram" TargetType="{x:Type TreeViewItem}" BasedOn="{StaticResource StyleMenuEntry}">
-                                <Setter Property="Header"
-                                        Value="{Binding Converter={StaticResource Creator},
-                                                                          ConverterParameter={StaticResource TemplateProgram}, Mode=OneTime}"/>
-                            </Style>
-                            <Style x:Key="StyleSubmenu" TargetType="{x:Type TreeViewItem}" BasedOn="{StaticResource StyleProgram}" d:DataContext="{x:Static lb:Design.Submenu}">
-                                <Style.Triggers>
-                                    <DataTrigger Binding="{Binding Path=IconType}" Value="{x:Static lb:IconType.Default}">
+                                    <!--TreeViewItem styles-->
+                                    <Style x:Key="StyleMenuEntry" TargetType="{x:Type TreeViewItem}" d:DataContext="{x:Static lb:Design.MenuEntry}">
+                                        <Setter Property="IsSelected" Value="{Binding Path=IsSelected, Mode=TwoWay}"/>
+                                    </Style>
+                                    <Style x:Key="StyleProgram" TargetType="{x:Type TreeViewItem}" BasedOn="{StaticResource StyleMenuEntry}">
                                         <Setter Property="Header"
                                                 Value="{Binding Converter={StaticResource Creator},
+                                                                          ConverterParameter={StaticResource TemplateProgram}, Mode=OneTime}"/>
+                                    </Style>
+                                    <Style x:Key="StyleSubmenu" TargetType="{x:Type TreeViewItem}" BasedOn="{StaticResource StyleProgram}" d:DataContext="{x:Static lb:Design.Submenu}">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding Path=IconType}" Value="{x:Static lb:IconType.Default}">
+                                                <Setter Property="Header"
+                                                        Value="{Binding Converter={StaticResource Creator},
                                                                           ConverterParameter={StaticResource TemplateStandardSubmenu}, Mode=OneTime}"/>
-                                    </DataTrigger>
-                                </Style.Triggers>
-                                <Setter Property="ItemsSource" Value="{Binding Path=MenuEntries, Mode=OneWay}"/>
-                                <Setter Property="IsExpanded" Value="{Binding Path=IsExpanded, Mode=TwoWay}"/>
-                            </Style>
-                            <Style x:Key="StyleSeparator" TargetType="{x:Type TreeViewItem}" BasedOn="{StaticResource StyleMenuEntry}">
-                                <Setter Property="Header"
-                                        Value="{Binding Converter={StaticResource Creator},
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                        <Setter Property="ItemsSource" Value="{Binding Path=MenuEntries, Mode=OneWay}"/>
+                                        <Setter Property="IsExpanded" Value="{Binding Path=IsExpanded, Mode=TwoWay}"/>
+                                    </Style>
+                                    <Style x:Key="StyleSeparator" TargetType="{x:Type TreeViewItem}" BasedOn="{StaticResource StyleMenuEntry}">
+                                        <Setter Property="Header"
+                                                Value="{Binding Converter={StaticResource Creator},
                                                                           ConverterParameter={StaticResource TemplateSeparator}, Mode=OneTime}"/>
-                            </Style>
-                            <Style x:Key="StyleSettings" TargetType="{x:Type TreeViewItem}" BasedOn="{StaticResource StyleMenuEntry}">
-                                <Setter Property="Header"
-                                        Value="{Binding Converter={StaticResource Creator},
+                                    </Style>
+                                    <Style x:Key="StyleSettings" TargetType="{x:Type TreeViewItem}" BasedOn="{StaticResource StyleMenuEntry}">
+                                        <Setter Property="Header"
+                                                Value="{Binding Converter={StaticResource Creator},
                                                                           ConverterParameter={StaticResource TemplateSettings}, Mode=OneTime}"/>
-                            </Style>
-                            <Style x:Key="StyleExit" TargetType="{x:Type TreeViewItem}" BasedOn="{StaticResource StyleMenuEntry}">
-                                <Setter Property="Header" Value="{Binding Converter={StaticResource Creator},
-                                                                          ConverterParameter={StaticResource TemplateExit}, Mode=OneTime}"/>
-                            </Style>
-                        </FrameworkElement.Resources>
+                                    </Style>
+                                    <Style x:Key="StyleExit" TargetType="{x:Type TreeViewItem}" BasedOn="{StaticResource StyleMenuEntry}">
+                                        <Setter Property="Header"
+                                                Value="{Binding Converter={StaticResource Creator}, ConverterParameter={StaticResource TemplateExit}, Mode=OneTime}"/>
+                                    </Style>
+                                </FrameworkElement.Resources>
 
-                        <TreeView.ItemContainerStyleSelector>
-                            <lb:MenuItemStyleSelector ProgramStyle="{StaticResource StyleProgram}"
-                                                      SubmenuStyle="{StaticResource StyleSubmenu}"
-                                                      SeparatorStyle="{StaticResource StyleSeparator}"
-                                                      SettingsStyle="{StaticResource StyleSettings}"
-                                                      ExitStyle="{StaticResource StyleExit}"/>
-                        </TreeView.ItemContainerStyleSelector>
+                                <TreeView.ItemContainerStyleSelector>
+                                    <lb:MenuItemStyleSelector ProgramStyle="{StaticResource StyleProgram}"
+                                                              SubmenuStyle="{StaticResource StyleSubmenu}"
+                                                              SeparatorStyle="{StaticResource StyleSeparator}"
+                                                              SettingsStyle="{StaticResource StyleSettings}"
+                                                              ExitStyle="{StaticResource StyleExit}"/>
+                                </TreeView.ItemContainerStyleSelector>
                             </TreeView>
                         </Border>
                     </Grid>
 
-                    <StackPanel Grid.Row="1" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center">
+                    <StackPanel Grid.Row="1" Grid.Column="1" Margin="6,0,0,0" HorizontalAlignment="Right" VerticalAlignment="Center">
                         <FrameworkElement.Resources>
                             <Style x:Key="StyleButton" TargetType="{x:Type Button}">
-                                <Setter Property="Margin" Value="3"/>
+                                <Setter Property="Margin" Value="4"/>
                             </Style>
                             <Style x:Key="StyleDisableOnNull" TargetType="{x:Type Button}" BasedOn="{StaticResource StyleButton}">
                                 <Style.Triggers>
@@ -540,20 +540,20 @@
                         <RowDefinition Height="*"/>
                     </Grid.RowDefinitions>
 
-                    <TextBlock Grid.Row="0" FontSize="36" Foreground="DodgerBlue"
+                    <TextBlock Grid.Row="0" FontSize="30" Foreground="DodgerBlue"
                                Text="{Binding Source={x:Static lb:MetaData.Version}, StringFormat='Launchbar {0}', Mode=OneTime}"/>
 
                     <TextBlock Grid.Row="1" FontSize="10" Foreground="Gray"
                                Text="Based on RUNit by Andreas Hoeller"/>
 
-                    <TextBlock Grid.Row="2" FontSize="24">
+                    <TextBlock Grid.Row="2" FontSize="20">
                         <Run Text="Follow Launchbar on"/>
                         <Hyperlink NavigateUri="https://github.com/Mertsch/Launchbar">
                             <Run Text="GitHub"/>
                         </Hyperlink>
                     </TextBlock>
 
-                    <TextBlock Grid.Row="3" Margin="0,5,0,0" TextWrapping="Wrap">
+                    <TextBlock Grid.Row="3" Margin="0,4,0,0" TextWrapping="Wrap">
                             Note: Nearly all icons used in this application are made by
 <Hyperlink NavigateUri="http://arvidaxelsson.se">Arvid Axelsson</Hyperlink>
 released under the <Hyperlink NavigateUri="http://creativecommons.org/licenses/by-sa/3.0">
