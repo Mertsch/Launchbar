@@ -17,6 +17,10 @@
 
             <SolidColorBrush x:Key="BarBrush" Color="Red" Opacity="{Binding Source={x:Static p:Settings.Default}, Path=BarOpacity, Mode=OneWay}"/>
 
+            <Style TargetType="{x:Type Hyperlink}">
+                <Setter Property="TextDecorations" Value="None"/>
+            </Style>
+
             <Style x:Key="StyleIcon" TargetType="{x:Type FrameworkElement}">
                 <Setter Property="Width" Value="24"/>
                 <Setter Property="Height" Value="24"/>
