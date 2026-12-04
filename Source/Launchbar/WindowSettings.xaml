@@ -394,7 +394,7 @@
                                 <Setter Property="ItemsSource" Value="{Binding Path=MenuEntries, Mode=OneWay}"/>
                                 <Setter Property="IsExpanded" Value="{Binding Path=IsExpanded, Mode=TwoWay}"/>
                             </Style>
-                            <Style x:Key="StyleSearator" TargetType="{x:Type TreeViewItem}" BasedOn="{StaticResource StyleMenuEntry}">
+                            <Style x:Key="StyleSeparator" TargetType="{x:Type TreeViewItem}" BasedOn="{StaticResource StyleMenuEntry}">
                                 <Setter Property="Header"
                                         Value="{Binding Converter={StaticResource Creator},
                                                                           ConverterParameter={StaticResource TemplateSeparator}, Mode=OneTime}"/>
@@ -413,7 +413,7 @@
                         <TreeView.ItemContainerStyleSelector>
                             <lb:MenuItemStyleSelector ProgramStyle="{StaticResource StyleProgram}"
                                                       SubmenuStyle="{StaticResource StyleSubmenu}"
-                                                      SeparatorStyle="{StaticResource StyleSearator}"
+                                                      SeparatorStyle="{StaticResource StyleSeparator}"
                                                       SettingsStyle="{StaticResource StyleSettings}"
                                                       ExitStyle="{StaticResource StyleExit}"/>
                         </TreeView.ItemContainerStyleSelector>
