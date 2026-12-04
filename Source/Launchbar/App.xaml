@@ -136,7 +136,7 @@
             <!--This template is used programmatically.-->
             <ContextMenu x:Key="ContextMenuTemplate" KeyDown="contextMenuKeyDown" Margin="1"
                          ItemsSource="{Binding Source={x:Static p:Settings.Default}, Path=Menu.Entries}"
-                         MinWidth="100" MinHeight="20" FontSize="{StaticResource ApplicationFontSize}"
+                         MinWidth="150" MinHeight="20" FontSize="{StaticResource ApplicationFontSize}"
                          ItemContainerStyleSelector="{DynamicResource MenuItemStyleSelector}">
                 <ContextMenu.LayoutTransform>
                     <ScaleTransform ScaleX="{Binding Source={x:Static p:Settings.Default}, Path=ContextMenuScale}"
