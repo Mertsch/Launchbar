@@ -394,7 +394,7 @@
                                 <Setter Property="ItemsSource" Value="{Binding Path=MenuEntries, Mode=OneWay}"/>
                                 <Setter Property="IsExpanded" Value="{Binding Path=IsExpanded, Mode=TwoWay}"/>
                             </Style>
-                            <Style x:Key="StyleSearator" TargetType="{x:Type TreeViewItem}" BasedOn="{StaticResource StyleMenuEntry}">
+                            <Style x:Key="StyleSeparator" TargetType="{x:Type TreeViewItem}" BasedOn="{StaticResource StyleMenuEntry}">
                                 <Setter Property="Header"
                                         Value="{Binding Converter={StaticResource Creator},
                                                                           ConverterParameter={StaticResource TemplateSeparator}, Mode=OneTime}"/>
@@ -413,7 +413,7 @@
                         <TreeView.ItemContainerStyleSelector>
                             <lb:MenuItemStyleSelector ProgramStyle="{StaticResource StyleProgram}"
                                                       SubmenuStyle="{StaticResource StyleSubmenu}"
-                                                      SeparatorStyle="{StaticResource StyleSearator}"
+                                                      SeparatorStyle="{StaticResource StyleSeparator}"
                                                       SettingsStyle="{StaticResource StyleSettings}"
                                                       ExitStyle="{StaticResource StyleExit}"/>
                         </TreeView.ItemContainerStyleSelector>
@@ -519,29 +519,33 @@
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
                         <RowDefinition Height="*"/>
                     </Grid.RowDefinitions>
 
-                    <TextBlock Grid.Row="0" Text="{Binding Source={x:Static lb:MetaData.Version}, StringFormat='Launchbar {0}', Mode=OneTime}"
-                               Foreground="DodgerBlue" FontSize="36"/>
+                    <TextBlock Grid.Row="0" FontSize="36" Foreground="DodgerBlue"
+                               Text="{Binding Source={x:Static lb:MetaData.Version}, StringFormat='Launchbar {0}', Mode=OneTime}"/>
 
-                    <TextBlock Grid.Row="1" FontSize="16">
-                        <Run Text="Based on RUNit by"/>
-                        <Hyperlink NavigateUri="http://www.magister-lex.at">
-                            <Run Text="Andreas Hoeller"/>
+                    <TextBlock Grid.Row="1" FontSize="10" Foreground="Gray"
+                               Text="Based on RUNit by Andreas Hoeller"/>
+
+                    <TextBlock Grid.Row="2" FontSize="24">
+                        <Run Text="Follow Launchbar on"/>
+                        <Hyperlink NavigateUri="https://github.com/Mertsch/Launchbar">
+                            <Run Text="GitHub"/>
                         </Hyperlink>
                     </TextBlock>
 
-                    <TextBlock Grid.Row="2" Margin="0,5,0,0" TextWrapping="Wrap">
+                    <TextBlock Grid.Row="3" Margin="0,5,0,0" TextWrapping="Wrap">
                             Note: Nearly all icons used in this application are made by
 <Hyperlink NavigateUri="http://arvidaxelsson.se">Arvid Axelsson</Hyperlink>
 released under the <Hyperlink NavigateUri="http://creativecommons.org/licenses/by-sa/3.0">
                             Creative Commons Attribution-Share Alike License</Hyperlink>.
                     </TextBlock>
 
-                    <Rectangle Grid.Row="3" Margin="4,2" Height="2" Fill="CornflowerBlue"/>
+                    <Rectangle Grid.Row="4" Margin="0,6,0,0" Height="2" Fill="CornflowerBlue"/>
 
-                    <md:MarkdownViewer Grid.Row="4" Margin="0" Padding="2"
+                    <md:MarkdownViewer Grid.Row="5" Margin="0" Padding="2"
                                        Markdown="{Binding Source={x:Static p:Resources.Changelog}, Mode=OneTime}"
                                        IsTabStop="False">
                         <md:MarkdownViewer.Template>
