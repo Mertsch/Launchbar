@@ -5,6 +5,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [5.6.0] - 2026-12-04
+### Changed
+- Upgrade to .NET 11.0, requires the [.NET Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/11.0/runtime) to run.
+- Use .NET 11 features to improve performance and reduce memory usage.
+
 ## [5.5.0] - 2026-10-08
 ### Changed
 - Replaced Markdown rendering (used for changelog).
