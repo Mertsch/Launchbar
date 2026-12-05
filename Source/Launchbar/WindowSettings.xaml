@@ -5,7 +5,6 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="d"
     xmlns:p="clr-namespace:Launchbar.Properties"
     xmlns:lb="clr-namespace:Launchbar"
-    xmlns:diag="clr-namespace:System.Diagnostics;assembly=System.Diagnostics.Process"
     xmlns:shapes="clr-namespace:Launchbar.Shapes"
     xmlns:s="clr-namespace:System;assembly=System.Runtime"
     xmlns:md="clr-namespace:MarkdownWPF;assembly=MarkdownWPF"
@@ -327,17 +326,8 @@
                                       MinWidth="150"
                                       HorizontalAlignment="Left"
                                       SelectedItem="{Binding Path=SelectedProgram.Priority}"
-                                      IsEnabled="{Binding Path=IsProgram, Mode=OneWay}">
-                                <ComboBox.ItemsSource>
-                                    <x:Array Type="{x:Type diag:ProcessPriorityClass}">
-                                        <x:Static Member="diag:ProcessPriorityClass.Idle"/>
-                                        <x:Static Member="diag:ProcessPriorityClass.BelowNormal"/>
-                                        <x:Static Member="diag:ProcessPriorityClass.Normal"/>
-                                        <x:Static Member="diag:ProcessPriorityClass.AboveNormal"/>
-                                        <x:Static Member="diag:ProcessPriorityClass.High"/>
-                                    </x:Array>
-                                </ComboBox.ItemsSource>
-                            </ComboBox>
+                                      IsEnabled="{Binding Path=IsProgram, Mode=OneWay}"
+                                      ItemsSource="{x:Static lb:WindowSettings.AvailablePriorities}"/>
                         </Grid>
                     </GroupBox>
 
@@ -356,31 +346,31 @@
                                       ItemsSource="{Binding Source={x:Static p:Settings.Default}, Path=Menu.Entries}">
                                 <FrameworkElement.Resources>
                                     <!--TreeViewItem templates-->
-                                    <ControlTemplate x:Key="TemplateProgram" d:DataContext="{x:Static lb:Design.Program}">
+                                    <ControlTemplate x:Key="TemplateProgram">
                                         <StackPanel Orientation="Horizontal" MinWidth="150">
                                             <Image Style="{StaticResource StyleIcon}"
                                                    Source="{Binding Path=Icon, Mode=OneWay}"/>
-                                            <TextBlock Text="{Binding Path=Text, Mode=OneWay}"
+                                            <TextBlock Text="{Binding Path=(lb:Design.Program).Text, Mode=OneWay}"
                                                        Margin="4,0,0,0" VerticalAlignment="Center"/>
                                         </StackPanel>
                                     </ControlTemplate>
-                                    <ControlTemplate x:Key="TemplateStandardSubmenu" d:DataContext="{x:Static lb:Design.Submenu}">
+                                    <ControlTemplate x:Key="TemplateStandardSubmenu">
                                         <StackPanel Orientation="Horizontal" MinWidth="150">
                                             <shapes:ShapeFolder Style="{StaticResource StyleIcon}"
-                                                                IsOpen="{Binding Path=IsExpanded, Mode=OneWay}"/>
-                                            <TextBlock Text="{Binding Path=Text, Mode=OneWay}" VerticalAlignment="Center"/>
+                                                                IsOpen="{Binding Path=(lb:Design.Submenu).IsExpanded, Mode=OneWay}"/>
+                                            <TextBlock Text="{Binding Path=(lb:Design.Submenu).Text, Mode=OneWay}" VerticalAlignment="Center"/>
                                         </StackPanel>
                                     </ControlTemplate>
-                                    <ControlTemplate x:Key="TemplateSeparator" d:DataContext="{x:Static lb:Design.Separator}">
+                                    <ControlTemplate x:Key="TemplateSeparator">
                                         <Separator Width="150" Height="10"/>
                                     </ControlTemplate>
-                                    <ControlTemplate x:Key="TemplateSettings" d:DataContext="{x:Static lb:Design.Settings}">
+                                    <ControlTemplate x:Key="TemplateSettings">
                                         <StackPanel Orientation="Horizontal" MinWidth="150">
                                             <Image Source="{StaticResource ImageSettings}" Style="{StaticResource StyleIcon}"/>
                                             <TextBlock Text="Settings" VerticalAlignment="Center"/>
                                         </StackPanel>
                                     </ControlTemplate>
-                                    <ControlTemplate x:Key="TemplateExit" d:DataContext="{x:Static lb:Design.Exit}">
+                                    <ControlTemplate x:Key="TemplateExit">
                                         <StackPanel Orientation="Horizontal" MinWidth="150">
                                             <shapes:ShapeClose Width="20" Height="20" Margin="2,3"/>
                                             <TextBlock Text="Exit" VerticalAlignment="Center"/>
@@ -390,24 +380,24 @@
                                     <lb:ElementCreator x:Key="Creator"/>
 
                                     <!--TreeViewItem styles-->
-                                    <Style x:Key="StyleMenuEntry" TargetType="{x:Type TreeViewItem}" d:DataContext="{x:Static lb:Design.MenuEntry}">
-                                        <Setter Property="IsSelected" Value="{Binding Path=IsSelected, Mode=TwoWay}"/>
+                                    <Style x:Key="StyleMenuEntry" TargetType="{x:Type TreeViewItem}">
+                                        <Setter Property="IsSelected" Value="{Binding Path=(lb:Design.MenuEntry).IsSelected, Mode=TwoWay}"/>
                                     </Style>
                                     <Style x:Key="StyleProgram" TargetType="{x:Type TreeViewItem}" BasedOn="{StaticResource StyleMenuEntry}">
                                         <Setter Property="Header"
                                                 Value="{Binding Converter={StaticResource Creator},
                                                                           ConverterParameter={StaticResource TemplateProgram}, Mode=OneTime}"/>
                                     </Style>
-                                    <Style x:Key="StyleSubmenu" TargetType="{x:Type TreeViewItem}" BasedOn="{StaticResource StyleProgram}" d:DataContext="{x:Static lb:Design.Submenu}">
+                                    <Style x:Key="StyleSubmenu" TargetType="{x:Type TreeViewItem}" BasedOn="{StaticResource StyleProgram}">
                                         <Style.Triggers>
-                                            <DataTrigger Binding="{Binding Path=IconType}" Value="{x:Static lb:IconType.Default}">
+                                            <DataTrigger Binding="{Binding Path=(lb:Design.Submenu).IconType}" Value="{x:Static lb:IconType.Default}">
                                                 <Setter Property="Header"
                                                         Value="{Binding Converter={StaticResource Creator},
                                                                           ConverterParameter={StaticResource TemplateStandardSubmenu}, Mode=OneTime}"/>
                                             </DataTrigger>
                                         </Style.Triggers>
-                                        <Setter Property="ItemsSource" Value="{Binding Path=MenuEntries, Mode=OneWay}"/>
-                                        <Setter Property="IsExpanded" Value="{Binding Path=IsExpanded, Mode=TwoWay}"/>
+                                        <Setter Property="ItemsSource" Value="{Binding Path=(lb:Design.Submenu).MenuEntries, Mode=OneWay}"/>
+                                        <Setter Property="IsExpanded" Value="{Binding Path=(lb:Design.Submenu).IsExpanded, Mode=TwoWay}"/>
                                     </Style>
                                     <Style x:Key="StyleSeparator" TargetType="{x:Type TreeViewItem}" BasedOn="{StaticResource StyleMenuEntry}">
                                         <Setter Property="Header"

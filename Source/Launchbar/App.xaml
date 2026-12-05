@@ -93,14 +93,14 @@
                 <Setter Property="HeaderTemplate" Value="{StaticResource TemplateHeader}"/>
             </Style>
 
-            <Style x:Key="StyleProgram" TargetType="{x:Type MenuItem}" BasedOn="{StaticResource StyleMea}" d:DataContext="{x:Static lb:Design.Program}">
-                <Setter Property="Header" Value="{Binding Path=Text, Mode=OneWay}"/>
+            <Style x:Key="StyleProgram" TargetType="{x:Type MenuItem}" BasedOn="{StaticResource StyleMea}">
+                <Setter Property="Header" Value="{Binding Path=(lb:Design.Program).Text, Mode=OneWay}"/>
                 <Setter Property="Command" Value="{Binding Mode=OneTime}"/>
             </Style>
 
-            <Style x:Key="StyleSubmenu" TargetType="{x:Type MenuItem}" BasedOn="{StaticResource StyleMea}" d:DataContext="{x:Static lb:Design.Submenu}">
-                <Setter Property="Header" Value="{Binding Path=Text, Mode=OneWay}"/>
-                <Setter Property="ItemsSource" Value="{Binding Path=MenuEntries, Mode=OneWay}"/>
+            <Style x:Key="StyleSubmenu" TargetType="{x:Type MenuItem}" BasedOn="{StaticResource StyleMea}">
+                <Setter Property="Header" Value="{Binding Path=(lb:Design.Submenu).Text, Mode=OneWay}"/>
+                <Setter Property="ItemsSource" Value="{Binding Path=(lb:Design.Submenu).MenuEntries, Mode=OneWay}"/>
             </Style>
 
             <Style x:Key="StyleSeparator" TargetType="{x:Type MenuItem}">

@@ -12,6 +12,15 @@ namespace Launchbar;
 
 internal sealed partial class WindowSettings : Window
 {
+    public static ProcessPriorityClass[] AvailablePriorities { get; } =
+        [
+            ProcessPriorityClass.Idle,
+            ProcessPriorityClass.BelowNormal,
+            ProcessPriorityClass.Normal,
+            ProcessPriorityClass.AboveNormal,
+            ProcessPriorityClass.High,
+        ];
+
     #region Properties
 
     /// <summary>
