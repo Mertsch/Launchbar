@@ -1,7 +1,7 @@
 ﻿<Project>
   <PropertyGroup>
     <Product>Launchbar</Product>
-    <Copyright>Copyright © freedom manufaktur GmbH $([System.DateTime]::UtcNow.Year)</Copyright>
+    <Copyright>Copyright © Mertsch $([System.DateTime]::UtcNow.Year)</Copyright>
 
     <Version>6.0.0-preview.4</Version>
     <FileVersion>6.0.0.4</FileVersion>
