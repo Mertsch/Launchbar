@@ -11,8 +11,6 @@ namespace Launchbar;
 [XmlInclude(typeof(MenuEntryExit))]
 public class MenuEntry : NotifyBase
 {
-    public const string IsSelectedProperty = "IsSelected";
-
     /// <summary>
     /// Gets or sets whether this object is selected.
     /// </summary>
@@ -27,7 +25,7 @@ public class MenuEntry : NotifyBase
                 return;
             }
             field = value;
-            this.OnPropertyChanged(IsSelectedProperty);
+            this.OnPropertyChanged(nameof(IsSelected));
         }
     }
 

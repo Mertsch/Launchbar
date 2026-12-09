@@ -12,12 +12,15 @@
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="Resources\Images.xaml"/>
+                <ResourceDictionary Source="Resources\Colors.xaml"/>
                 <ResourceDictionary Source="pack://application:,,,/MarkdownWPF;component/Themes/MarkdownDefaultTheme.xaml"/>
             </ResourceDictionary.MergedDictionaries>
 
-            <s:Double x:Key="ApplicationFontSize">12</s:Double>
-            <s:Double x:Key="GroupBoxHeaderFontSize">14</s:Double>
-            <SolidColorBrush x:Key="BarBrush" Color="Red" Opacity="{Binding Source={x:Static p:Settings.Default}, Path=BarOpacity, Mode=OneWay}"/>
+            <s:Double x:Key="ApplicationFontSize">13</s:Double>
+            <s:Double x:Key="GroupBoxHeaderFontSize">15</s:Double>
+
+            <SolidColorBrush x:Key="BarBrush" Color="{DynamicResource SystemFillColorCritical}"
+                             Opacity="{Binding Source={x:Static p:Settings.Default}, Path=BarOpacity, Mode=OneWay}"/>
 
             <Style TargetType="{x:Type Hyperlink}">
                 <Setter Property="TextDecorations" Value="None"/>
@@ -87,41 +90,44 @@
                 <TextBlock Text="{Binding Mode=OneWay}" VerticalAlignment="Center"/>
             </DataTemplate>
 
+            <SolidColorBrush x:Key="MenuBarItemBackgroundSelected" Color="{DynamicResource {x:Static SystemColors.AccentColorKey}}" Opacity="0.2"/>
+
             <!--MenuItem styles-->
-            <Style x:Key="StyleMea" TargetType="{x:Type MenuItem}">
+            <Style x:Key="MenuItemStyle" TargetType="{x:Type MenuItem}">
                 <Setter Property="Icon" Value="{Binding Mode=OneTime}"/>
                 <Setter Property="HeaderTemplate" Value="{StaticResource TemplateHeader}"/>
             </Style>
 
-            <Style x:Key="StyleProgram" TargetType="{x:Type MenuItem}" BasedOn="{StaticResource StyleMea}">
-                <Setter Property="Header" Value="{Binding Path=(lb:Design.Program).Text, Mode=OneWay}"/>
+            <Style x:Key="StyleProgram" TargetType="{x:Type MenuItem}" BasedOn="{StaticResource MenuItemStyle}">
+                <Setter Property="Header" Value="{Binding Path=(lb:Program.Text), Mode=OneWay}"/>
                 <Setter Property="Command" Value="{Binding Mode=OneTime}"/>
             </Style>
 
-            <Style x:Key="StyleSubmenu" TargetType="{x:Type MenuItem}" BasedOn="{StaticResource StyleMea}">
-                <Setter Property="Header" Value="{Binding Path=(lb:Design.Submenu).Text, Mode=OneWay}"/>
-                <Setter Property="ItemsSource" Value="{Binding Path=(lb:Design.Submenu).MenuEntries, Mode=OneWay}"/>
+            <Style x:Key="StyleSubmenu" TargetType="{x:Type MenuItem}" BasedOn="{StaticResource MenuItemStyle}">
+                <Setter Property="Header" Value="{Binding Path=(lb:Submenu.Text), Mode=OneWay}"/>
+                <Setter Property="ItemsSource" Value="{Binding Path=(lb:Submenu.MenuEntries), Mode=OneWay}"/>
             </Style>
 
             <Style x:Key="StyleSeparator" TargetType="{x:Type MenuItem}">
                 <Setter Property="Template">
                     <Setter.Value>
                         <ControlTemplate TargetType="{x:Type MenuItem}">
+                            <!-- 5 = 3 (Padding from ContextMenu) + 1 (Margin from MenuItem) + 1 (Border?) -->
                             <Rectangle SnapsToDevicePixels="true" Height="1"
-                                       Margin="30,1,1,1"
-                                       Fill="#D0D0D0"/>
+                                       Margin="5,0"
+                                       Fill="{DynamicResource SeparatorBorderBrush}"/>
                         </ControlTemplate>
                     </Setter.Value>
                 </Setter>
                 <Setter Property="IsTabStop" Value="false"/>
             </Style>
 
-            <Style x:Key="StyleSettings" TargetType="{x:Type MenuItem}" BasedOn="{StaticResource StyleMea}">
+            <Style x:Key="StyleSettings" TargetType="{x:Type MenuItem}" BasedOn="{StaticResource MenuItemStyle}">
                 <Setter Property="Header" Value="Setting"/>
                 <Setter Property="Command" Value="{Binding Mode=OneTime}"/>
             </Style>
 
-            <Style x:Key="StyleExit" TargetType="{x:Type MenuItem}" BasedOn="{StaticResource StyleMea}">
+            <Style x:Key="StyleExit" TargetType="{x:Type MenuItem}" BasedOn="{StaticResource MenuItemStyle}">
                 <Setter Property="Header" Value="Exit"/>
                 <Setter Property="Command" Value="{Binding Mode=OneTime}"/>
             </Style>

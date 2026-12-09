@@ -6,6 +6,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ## [6.0.0] - 2026-12-05
+### Added
+- Support dark mode (based on Windows settings).
+
 ### Changed
 - Switched to Fluent UI design (from Aero).
 

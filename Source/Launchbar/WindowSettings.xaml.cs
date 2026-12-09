@@ -23,6 +23,12 @@ internal sealed partial class WindowSettings : Window
 
     #region Properties
 
+    public Settings CurrentSettings
+    {
+        get => field ?? Settings.Default;
+        private init;
+    }
+
     /// <summary>
     /// Gets the currently selected <see cref="MenuEntry"/>.
     /// </summary>
@@ -102,6 +108,23 @@ internal sealed partial class WindowSettings : Window
 
     public WindowSettings()
     {
+        if (this.IsInDesignMode())
+        {
+            this.CurrentSettings = new Settings
+                {
+                    Menu = new Menu
+                        {
+                            Entries = new MenuEntryCollection
+                                {
+                                    new Program
+                                        {
+                                            Text = "Firefox",
+                                            Path = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), "Mozilla Firefox", "firefox.exe"),
+                                        },
+                                }
+                        }
+                };
+        }
         this.InitializeComponent();
     }
 

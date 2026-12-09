@@ -1,6 +1,6 @@
 {
   "sdk": {
-    "version": "11.0.100", // https://dotnet.microsoft.com/en-us/download/dotnet/11.0
+    "version": "11.0.101", // https://dotnet.microsoft.com/en-us/download/dotnet/11.0
     "rollForward": "latestMajor"
   }
 }

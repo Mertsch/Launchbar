@@ -12,7 +12,7 @@
     Title="Launchbar Settings"
     MinHeight="550" MinWidth="400" Height="600" Width="450"
     Icon="Resources/Settings.ico" FontSize="{StaticResource ApplicationFontSize}"
-    DataContext="{Binding RelativeSource={x:Static RelativeSource.Self}, Mode=OneTime}"
+    DataContext="{Binding RelativeSource={x:Static RelativeSource.Self}, Mode=OneWay}"
     Hyperlink.RequestNavigate="requestNavigateHyperlink">
 
     <Grid>
@@ -168,7 +168,7 @@
                                 <TextDecorationCollection x:Key="HasToolTipDecoration">
                                     <TextDecoration>
                                         <TextDecoration.Pen>
-                                            <Pen Brush="#60000000">
+                                            <Pen Brush="{DynamicResource HyperlinkForeground}">
                                                 <Pen.DashStyle>
                                                     <DashStyle Dashes="2,4"/>
                                                 </Pen.DashStyle>
@@ -257,7 +257,7 @@
                                 <ColumnDefinition/>
                             </Grid.ColumnDefinitions>
 
-                            <StackPanel Grid.RowSpan="7" VerticalAlignment="Center">
+                            <StackPanel Grid.RowSpan="7" VerticalAlignment="Top">
                                 <Button Width="Auto" Height="Auto"
                                         Click="buttonChooseIconClick">
                                     <Image Width="32" Height="32"
@@ -338,31 +338,36 @@
                         </Grid.RowDefinitions>
                         <TextBlock Grid.Row="0" Text="Menu entries" FontSize="{StaticResource GroupBoxHeaderFontSize}"/>
                         <Border Grid.Row="1" Margin="0,4,0,0"
-                                Background="{DynamicResource {x:Static SystemColors.WindowBrushKey}}"
-                                BorderBrush="{DynamicResource {x:Static SystemColors.ControlLightBrushKey}}"
-                                BorderThickness="1" CornerRadius="4">
+                                Background="{DynamicResource TextControlBackground}"
+                                BorderBrush="{DynamicResource TextControlElevationBorderBrush}"
+                                BorderThickness="{DynamicResource TextControlBorderThemeThickness}"
+                                CornerRadius="{DynamicResource ControlCornerRadius}">
                             <TreeView Padding="4" AllowDrop="True" Drop="treeViewDrop"
                                       SelectedItemChanged="treeViewEntriesSelectedItemChanged"
-                                      ItemsSource="{Binding Source={x:Static p:Settings.Default}, Path=Menu.Entries}">
+                                      ItemsSource="{Binding Path=CurrentSettings.Menu.Entries, Mode=OneWay}">
                                 <FrameworkElement.Resources>
                                     <!--TreeViewItem templates-->
                                     <ControlTemplate x:Key="TemplateProgram">
                                         <StackPanel Orientation="Horizontal" MinWidth="150">
                                             <Image Style="{StaticResource StyleIcon}"
                                                    Source="{Binding Path=Icon, Mode=OneWay}"/>
-                                            <TextBlock Text="{Binding Path=(lb:Design.Program).Text, Mode=OneWay}"
+                                            <TextBlock Text="{Binding Path=(lb:Program.Text), Mode=OneWay}"
                                                        Margin="4,0,0,0" VerticalAlignment="Center"/>
                                         </StackPanel>
                                     </ControlTemplate>
                                     <ControlTemplate x:Key="TemplateStandardSubmenu">
                                         <StackPanel Orientation="Horizontal" MinWidth="150">
                                             <shapes:ShapeFolder Style="{StaticResource StyleIcon}"
-                                                                IsOpen="{Binding Path=(lb:Design.Submenu).IsExpanded, Mode=OneWay}"/>
-                                            <TextBlock Text="{Binding Path=(lb:Design.Submenu).Text, Mode=OneWay}" VerticalAlignment="Center"/>
+                                                                IsOpen="{Binding Path=(lb:Submenu.IsExpanded), Mode=OneWay}"/>
+                                            <TextBlock Text="{Binding Path=(lb:Submenu.Text), Mode=OneWay}" VerticalAlignment="Center"/>
                                         </StackPanel>
                                     </ControlTemplate>
                                     <ControlTemplate x:Key="TemplateSeparator">
-                                        <Separator Width="150" Height="10"/>
+                                        <Grid>
+                                            <Separator Width="200" Height="4" Background="{DynamicResource SeparatorBorderBrush}" VerticalAlignment="Center"/>
+                                            <!-- Make the separator a standard height. -->
+                                            <TextBlock Text="Separator" Visibility="Hidden"/>
+                                        </Grid>
                                     </ControlTemplate>
                                     <ControlTemplate x:Key="TemplateSettings">
                                         <StackPanel Orientation="Horizontal" MinWidth="150">
@@ -379,9 +384,15 @@
 
                                     <lb:ElementCreator x:Key="Creator"/>
 
+                                    <!-- https://github.com/dotnet/wpf/blob/06f8eda9fda25ff1a159c7f9924adf90f0ec04f1/src/Microsoft.DotNet.Wpf/src/Themes/PresentationFramework.Fluent/Styles/TreeViewItem.xaml#L156 -->
+                                    <!-- ReSharper disable once Xaml.RedundantResource - This is a Fluent theme resource -->
+                                    <SolidColorBrush x:Key="TreeViewItemBackgroundPointerOver" Color="{DynamicResource {x:Static SystemColors.AccentColorKey}}" Opacity="0.1"/>
+                                    <!-- ReSharper disable once Xaml.RedundantResource - This is a Fluent theme resource -->
+                                    <SolidColorBrush x:Key="TreeViewItemBackgroundSelected" Color="{DynamicResource {x:Static SystemColors.AccentColorKey}}" Opacity="0.2"/>
+
                                     <!--TreeViewItem styles-->
-                                    <Style x:Key="StyleMenuEntry" TargetType="{x:Type TreeViewItem}">
-                                        <Setter Property="IsSelected" Value="{Binding Path=(lb:Design.MenuEntry).IsSelected, Mode=TwoWay}"/>
+                                    <Style x:Key="StyleMenuEntry" TargetType="{x:Type TreeViewItem}" BasedOn="{StaticResource {x:Type TreeViewItem}}">
+                                        <Setter Property="IsSelected" Value="{Binding Path=(lb:MenuEntry.IsSelected), Mode=TwoWay}"/>
                                     </Style>
                                     <Style x:Key="StyleProgram" TargetType="{x:Type TreeViewItem}" BasedOn="{StaticResource StyleMenuEntry}">
                                         <Setter Property="Header"
@@ -390,14 +401,14 @@
                                     </Style>
                                     <Style x:Key="StyleSubmenu" TargetType="{x:Type TreeViewItem}" BasedOn="{StaticResource StyleProgram}">
                                         <Style.Triggers>
-                                            <DataTrigger Binding="{Binding Path=(lb:Design.Submenu).IconType}" Value="{x:Static lb:IconType.Default}">
+                                            <DataTrigger Binding="{Binding Path=(lb:Submenu.IconType)}" Value="{x:Static lb:IconType.Default}">
                                                 <Setter Property="Header"
                                                         Value="{Binding Converter={StaticResource Creator},
                                                                           ConverterParameter={StaticResource TemplateStandardSubmenu}, Mode=OneTime}"/>
                                             </DataTrigger>
                                         </Style.Triggers>
-                                        <Setter Property="ItemsSource" Value="{Binding Path=(lb:Design.Submenu).MenuEntries, Mode=OneWay}"/>
-                                        <Setter Property="IsExpanded" Value="{Binding Path=(lb:Design.Submenu).IsExpanded, Mode=TwoWay}"/>
+                                        <Setter Property="ItemsSource" Value="{Binding Path=(lb:Submenu.MenuEntries), Mode=OneWay}"/>
+                                        <Setter Property="IsExpanded" Value="{Binding Path=(lb:Submenu.IsExpanded), Mode=TwoWay}"/>
                                     </Style>
                                     <Style x:Key="StyleSeparator" TargetType="{x:Type TreeViewItem}" BasedOn="{StaticResource StyleMenuEntry}">
                                         <Setter Property="Header"
@@ -426,10 +437,10 @@
                         </Border>
                     </Grid>
 
-                    <StackPanel Grid.Row="1" Grid.Column="1" Margin="6,0,0,0" HorizontalAlignment="Right" VerticalAlignment="Center">
+                    <StackPanel Grid.Row="1" Grid.Column="1" Margin="6,0,0,0" VerticalAlignment="Center">
                         <FrameworkElement.Resources>
-                            <Style x:Key="StyleButton" TargetType="{x:Type Button}">
-                                <Setter Property="Margin" Value="4"/>
+                            <Style x:Key="StyleButton" TargetType="{x:Type Button}" BasedOn="{StaticResource {x:Type Button}}">
+                                <Setter Property="Margin" Value="0,0,0,2"/>
                             </Style>
                             <Style x:Key="StyleDisableOnNull" TargetType="{x:Type Button}" BasedOn="{StaticResource StyleButton}">
                                 <Style.Triggers>
@@ -585,7 +596,7 @@ released under the <Hyperlink NavigateUri="http://creativecommons.org/licenses/b
             </FrameworkElement.Resources>
 
             <Button Grid.Column="0" Click="buttonShutdownClick">
-                <TextBlock Text="Exit Launchbar" Foreground="DarkRed"/>
+                <TextBlock Text="Exit Launchbar" Foreground="{DynamicResource SystemFillColorCriticalBrush}"/>
             </Button>
 
             <Button Grid.Column="2" Click="buttonOkClick" IsDefault="True">

@@ -61,9 +61,16 @@ public sealed partial class App : Application, IDisposable
     public App()
     {
 #pragma warning disable WPF0001 // We want to use fluent Design.
-        this.ThemeMode = ThemeMode.System;
+        this.ThemeMode = ThemeMode.System; // This adds the Fluent design resources.
 #pragma warning restore WPF0001
+
         this.InitializeComponent();
+
+        // Remove the design time dictionary
+        if (this.Resources.MergedDictionaries.FirstOrDefault(d => d.Source.OriginalString.Equals("""Resources\Colors.xaml""", StringComparison.OrdinalIgnoreCase)) is { } designColors)
+        {
+            this.Resources.MergedDictionaries.Remove(designColors);
+        }
 
         #region Make sure that only one instance of the application is running at any given time.
 
