@@ -9,6 +9,9 @@
     We specify them anyway, to make R# aware of them, so it doesn't complain about missing resources.
     -->
 
+    <Color x:Key="TextFillColorPrimary">#E4000000</Color>
+    <Color x:Key="TextFillColorSecondary">#9E000000</Color>
+
     <Color x:Key="SystemFillColorCritical">#C42B1C</Color>
     <!-- https://github.com/dotnet/wpf/blob/06f8eda9fda25ff1a159c7f9924adf90f0ec04f1/src/Microsoft.DotNet.Wpf/src/Themes/PresentationFramework.Fluent/Themes/Fluent.Light.xaml#L279 -->
     <SolidColorBrush x:Key="SystemFillColorCriticalBrush" Color="{StaticResource SystemFillColorCritical}"/>

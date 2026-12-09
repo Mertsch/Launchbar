@@ -10,7 +10,7 @@
     xmlns:md="clr-namespace:MarkdownWPF;assembly=MarkdownWPF"
 
     Title="Launchbar Settings"
-    MinHeight="550" MinWidth="400" Height="600" Width="450"
+    MinHeight="550" MinWidth="400" Height="650" Width="500"
     Icon="Resources/Settings.ico" FontSize="{StaticResource ApplicationFontSize}"
     DataContext="{Binding RelativeSource={x:Static RelativeSource.Self}, Mode=OneWay}"
     Hyperlink.RequestNavigate="requestNavigateHyperlink">
@@ -566,6 +566,12 @@ released under the <Hyperlink NavigateUri="http://creativecommons.org/licenses/b
                     <md:MarkdownViewer Grid.Row="5" Margin="0" Padding="2"
                                        Markdown="{Binding Source={x:Static p:Resources.Changelog}, Mode=OneTime}"
                                        IsTabStop="False">
+                        <md:MarkdownViewer.Resources>
+                            <!-- ReSharper disable once Xaml.RedundantResource - This is a Fluent theme resource -->
+                            <SolidColorBrush x:Key="MarkdownTextBrush" Color="{DynamicResource TextFillColorPrimary}"/>
+                            <!-- ReSharper disable once Xaml.RedundantResource - This is a Fluent theme resource -->
+                            <SolidColorBrush x:Key="MarkdownQuoteTextBrush" Color="{DynamicResource TextFillColorSecondary}"/>
+                        </md:MarkdownViewer.Resources>
                         <md:MarkdownViewer.Template>
                             <ControlTemplate TargetType="{x:Type md:MarkdownViewer}">
                                 <ScrollViewer Padding="{TemplateBinding Padding}">
