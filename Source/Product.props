@@ -3,7 +3,7 @@
     <Product>Launchbar</Product>
     <Copyright>Copyright © Mertsch $([System.DateTime]::UtcNow.Year)</Copyright>
 
-    <Version>6.0.0-preview.4</Version>
-    <FileVersion>6.0.0.4</FileVersion>
+    <Version>6.0.0</Version>
+    <FileVersion>6.0.0.5</FileVersion>
   </PropertyGroup>
 </Project>
