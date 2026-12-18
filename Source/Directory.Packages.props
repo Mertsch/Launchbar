@@ -2,6 +2,8 @@
   <PropertyGroup>
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
     <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
+    <!-- NU1109: Temporarily disable transitive pinning while updating packages -->
+    <!--<CentralPackageTransitivePinningEnabled Condition=" '$(Configuration)' == 'Debug' ">false</CentralPackageTransitivePinningEnabled>-->
   </PropertyGroup>
   <ItemGroup>
     <PackageVersion Include="fm.Extensions.Wpf" Version="8.0.1" />

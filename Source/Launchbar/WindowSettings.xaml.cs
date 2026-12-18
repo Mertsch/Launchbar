@@ -12,7 +12,22 @@ namespace Launchbar;
 
 internal sealed partial class WindowSettings : Window
 {
+    public static ProcessPriorityClass[] AvailablePriorities { get; } =
+        [
+            ProcessPriorityClass.Idle,
+            ProcessPriorityClass.BelowNormal,
+            ProcessPriorityClass.Normal,
+            ProcessPriorityClass.AboveNormal,
+            ProcessPriorityClass.High,
+        ];
+
     #region Properties
+
+    public Settings CurrentSettings
+    {
+        get => field ?? Settings.Default;
+        private init;
+    }
 
     /// <summary>
     /// Gets the currently selected <see cref="MenuEntry"/>.
@@ -93,6 +108,23 @@ internal sealed partial class WindowSettings : Window
 
     public WindowSettings()
     {
+        if (this.IsInDesignMode())
+        {
+            this.CurrentSettings = new Settings
+                {
+                    Menu = new Menu
+                        {
+                            Entries = new MenuEntryCollection
+                                {
+                                    new Program
+                                        {
+                                            Text = "Firefox",
+                                            Path = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), "Mozilla Firefox", "firefox.exe"),
+                                        },
+                                }
+                        }
+                };
+        }
         this.InitializeComponent();
     }
 

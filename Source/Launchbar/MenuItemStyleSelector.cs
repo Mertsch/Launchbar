@@ -16,16 +16,13 @@ public sealed class MenuItemStyleSelector : StyleSelector
     public Style? ExitStyle { get; set; }
 
     [MustUseReturnValue]
-    public override Style? SelectStyle(object? item, DependencyObject? container)
-    {
-        return item switch
-            {
-                Program => this.ProgramStyle,
-                Submenu => this.SubmenuStyle,
-                Separator => this.SeparatorStyle,
-                MenuEntrySettings => this.SettingsStyle,
-                MenuEntryExit => this.ExitStyle,
-                _ => null,
-            };
-    }
+    public override Style? SelectStyle(object? item, DependencyObject? container) => item switch
+        {
+            Program => this.ProgramStyle,
+            Submenu => this.SubmenuStyle,
+            Separator => this.SeparatorStyle,
+            MenuEntrySettings => this.SettingsStyle,
+            MenuEntryExit => this.ExitStyle,
+            _ => null,
+        };
 }

@@ -5,17 +5,22 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="d"
     xmlns:lb="clr-namespace:Launchbar"
     xmlns:shapes="clr-namespace:Launchbar.Shapes"
-    xmlns:p="clr-namespace:Launchbar.Properties">
+    xmlns:p="clr-namespace:Launchbar.Properties"
+    xmlns:s="clr-namespace:System;assembly=System.Runtime">
 
     <Application.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
-                <ResourceDictionary Source="Resources\Aero.Extended.xaml"/>
                 <ResourceDictionary Source="Resources\Images.xaml"/>
+                <ResourceDictionary Source="Resources\Colors.xaml"/>
                 <ResourceDictionary Source="pack://application:,,,/MarkdownWPF;component/Themes/MarkdownDefaultTheme.xaml"/>
             </ResourceDictionary.MergedDictionaries>
 
-            <SolidColorBrush x:Key="BarBrush" Color="Red" Opacity="{Binding Source={x:Static p:Settings.Default}, Path=BarOpacity, Mode=OneWay}"/>
+            <s:Double x:Key="ApplicationFontSize">13</s:Double>
+            <s:Double x:Key="GroupBoxHeaderFontSize">15</s:Double>
+
+            <SolidColorBrush x:Key="BarBrush" Color="{DynamicResource SystemFillColorCritical}"
+                             Opacity="{Binding Source={x:Static p:Settings.Default}, Path=BarOpacity, Mode=OneWay}"/>
 
             <Style TargetType="{x:Type Hyperlink}">
                 <Setter Property="TextDecorations" Value="None"/>
@@ -24,27 +29,49 @@
             <Style x:Key="StyleIcon" TargetType="{x:Type FrameworkElement}">
                 <Setter Property="Width" Value="24"/>
                 <Setter Property="Height" Value="24"/>
-                <Setter Property="Margin" Value="0,1"/>
+                <Setter Property="Margin" Value="0"/>
             </Style>
 
-            <!--MenuItem templates-->
-            <DataTemplate x:Key="DataTemplateSubmenuIcon">
-                <shapes:ShapeFolder Style="{StaticResource StyleIcon}"
-                                    IsOpen="{Binding Path=(MenuItem.IsSubmenuOpen), RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type MenuItem}}}"/>
+            <!--MenuItem icon templates-->
+            <DataTemplate DataType="{x:Type lb:Program}">
+                <Grid>
+                    <shapes:ShapeWarning x:Name="WarningIcon" Style="{StaticResource StyleIcon}" Visibility="Collapsed"/>
+                    <shapes:ShapeFolderGoTo x:Name="DefaultIcon" Style="{StaticResource StyleIcon}"/>
+                    <Image x:Name="CustomIcon" Source="{Binding Path=Icon}" Style="{StaticResource StyleIcon}" Visibility="Collapsed"/>
+                </Grid>
+                <DataTemplate.Triggers>
+                    <DataTrigger Binding="{Binding Path=IconType}" Value="{x:Static lb:IconType.Warning}">
+                        <Setter TargetName="WarningIcon" Property="Visibility" Value="Visible"/>
+                        <Setter TargetName="DefaultIcon" Property="Visibility" Value="Collapsed"/>
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding Path=IconType}" Value="{x:Static lb:IconType.Custom}">
+                        <Setter TargetName="DefaultIcon" Property="Visibility" Value="Collapsed"/>
+                        <Setter TargetName="CustomIcon" Property="Visibility" Value="Visible"/>
+                    </DataTrigger>
+                </DataTemplate.Triggers>
             </DataTemplate>
-            <DataTemplate x:Key="DataTemplateCustomIcon" DataType="{x:Type lb:MenuEntryAdvanced}">
-                <Image Source="{Binding Path=Icon}" Style="{StaticResource StyleIcon}"/>
+            <DataTemplate DataType="{x:Type lb:Submenu}">
+                <Grid>
+                    <shapes:ShapeWarning x:Name="WarningIcon" Style="{StaticResource StyleIcon}" Visibility="Collapsed"/>
+                    <shapes:ShapeFolder x:Name="DefaultIcon" Style="{StaticResource StyleIcon}"
+                                        IsOpen="{Binding Path=(MenuItem.IsSubmenuOpen), RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type MenuItem}}}"/>
+                    <Image x:Name="CustomIcon" Source="{Binding Path=Icon}" Style="{StaticResource StyleIcon}" Visibility="Collapsed"/>
+                </Grid>
+                <DataTemplate.Triggers>
+                    <DataTrigger Binding="{Binding Path=IconType}" Value="{x:Static lb:IconType.Warning}">
+                        <Setter TargetName="WarningIcon" Property="Visibility" Value="Visible"/>
+                        <Setter TargetName="DefaultIcon" Property="Visibility" Value="Collapsed"/>
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding Path=IconType}" Value="{x:Static lb:IconType.Custom}">
+                        <Setter TargetName="DefaultIcon" Property="Visibility" Value="Collapsed"/>
+                        <Setter TargetName="CustomIcon" Property="Visibility" Value="Visible"/>
+                    </DataTrigger>
+                </DataTemplate.Triggers>
             </DataTemplate>
-            <DataTemplate x:Key="DataTemplateWarningIcon">
-                <shapes:ShapeWarning Style="{StaticResource StyleIcon}"/>
-            </DataTemplate>
-            <DataTemplate x:Key="DataTemplateFolderGoToIcon">
-                <shapes:ShapeFolderGoTo Style="{StaticResource StyleIcon}"/>
-            </DataTemplate>
-            <DataTemplate x:Key="DataTemplateSettingsIcon">
+            <DataTemplate DataType="{x:Type lb:MenuEntrySettings}">
                 <Image Source="{StaticResource ImageSettings}" Style="{StaticResource StyleIcon}"/>
             </DataTemplate>
-            <DataTemplate x:Key="DataTemplateExitIcon">
+            <DataTemplate DataType="{x:Type lb:MenuEntryExit}">
                 <Image Width="20" Height="20" Margin="2">
                     <Image.Style>
                         <Style TargetType="Image">
@@ -63,57 +90,44 @@
                 <TextBlock Text="{Binding Mode=OneWay}" VerticalAlignment="Center"/>
             </DataTemplate>
 
+            <SolidColorBrush x:Key="MenuBarItemBackgroundSelected" Color="{DynamicResource {x:Static SystemColors.AccentColorKey}}" Opacity="0.2"/>
+
             <!--MenuItem styles-->
-            <Style x:Key="StyleMea" TargetType="{x:Type MenuItem}">
+            <Style x:Key="MenuItemStyle" TargetType="{x:Type MenuItem}">
                 <Setter Property="Icon" Value="{Binding Mode=OneTime}"/>
-                <Setter Property="lb:MenuItemExtensions.IconTemplate" Value="{StaticResource DataTemplateCustomIcon}"/>
                 <Setter Property="HeaderTemplate" Value="{StaticResource TemplateHeader}"/>
             </Style>
 
-            <Style x:Key="StyleProgram" TargetType="{x:Type MenuItem}" BasedOn="{StaticResource StyleMea}" d:DataContext="{x:Static lb:Design.Program}">
-                <Setter Property="Header" Value="{Binding Path=Text, Mode=OneWay}"/>
+            <Style x:Key="StyleProgram" TargetType="{x:Type MenuItem}" BasedOn="{StaticResource MenuItemStyle}">
+                <Setter Property="Header" Value="{Binding Path=(lb:Program.Text), Mode=OneWay}"/>
                 <Setter Property="Command" Value="{Binding Mode=OneTime}"/>
-                <Style.Triggers>
-                    <DataTrigger Binding="{Binding Path=IconType, Mode=OneWay}" Value="{x:Static lb:IconType.Warning}">
-                        <Setter Property="lb:MenuItemExtensions.IconTemplate" Value="{StaticResource DataTemplateWarningIcon}"/>
-                    </DataTrigger>
-                    <DataTrigger Binding="{Binding Path=IconType, Mode=OneWay}" Value="{x:Static lb:IconType.Default}">
-                        <Setter Property="lb:MenuItemExtensions.IconTemplate" Value="{StaticResource DataTemplateFolderGoToIcon}"/>
-                    </DataTrigger>
-                </Style.Triggers>
             </Style>
 
-            <Style x:Key="StyleSubmenu" TargetType="{x:Type MenuItem}" BasedOn="{StaticResource StyleMea}" d:DataContext="{x:Static lb:Design.Submenu}">
-                <Setter Property="Header" Value="{Binding Path=Text, Mode=OneWay}"/>
-                <Setter Property="ItemsSource" Value="{Binding Path=MenuEntries, Mode=OneWay}"/>
-                <Style.Triggers>
-                    <DataTrigger Binding="{Binding Path=IconType, Mode=OneWay}" Value="{x:Static lb:IconType.Default}">
-                        <Setter Property="lb:MenuItemExtensions.IconTemplate" Value="{StaticResource DataTemplateSubmenuIcon}"/>
-                    </DataTrigger>
-                </Style.Triggers>
+            <Style x:Key="StyleSubmenu" TargetType="{x:Type MenuItem}" BasedOn="{StaticResource MenuItemStyle}">
+                <Setter Property="Header" Value="{Binding Path=(lb:Submenu.Text), Mode=OneWay}"/>
+                <Setter Property="ItemsSource" Value="{Binding Path=(lb:Submenu.MenuEntries), Mode=OneWay}"/>
             </Style>
 
             <Style x:Key="StyleSeparator" TargetType="{x:Type MenuItem}">
                 <Setter Property="Template">
                     <Setter.Value>
                         <ControlTemplate TargetType="{x:Type MenuItem}">
+                            <!-- 5 = 3 (Padding from ContextMenu) + 1 (Margin from MenuItem) + 1 (Border?) -->
                             <Rectangle SnapsToDevicePixels="true" Height="1"
-                                       Margin="30,1,1,1"
-                                       Fill="#D0D0D0"/>
+                                       Margin="5,0"
+                                       Fill="{DynamicResource SeparatorBorderBrush}"/>
                         </ControlTemplate>
                     </Setter.Value>
                 </Setter>
                 <Setter Property="IsTabStop" Value="false"/>
             </Style>
 
-            <Style x:Key="StyleSettings" TargetType="{x:Type MenuItem}" BasedOn="{StaticResource StyleMea}">
-                <Setter Property="lb:MenuItemExtensions.IconTemplate" Value="{StaticResource DataTemplateSettingsIcon}"/>
+            <Style x:Key="StyleSettings" TargetType="{x:Type MenuItem}" BasedOn="{StaticResource MenuItemStyle}">
                 <Setter Property="Header" Value="Setting"/>
                 <Setter Property="Command" Value="{Binding Mode=OneTime}"/>
             </Style>
 
-            <Style x:Key="StyleExit" TargetType="{x:Type MenuItem}" BasedOn="{StaticResource StyleMea}">
-                <Setter Property="lb:MenuItemExtensions.IconTemplate" Value="{StaticResource DataTemplateExitIcon}"/>
+            <Style x:Key="StyleExit" TargetType="{x:Type MenuItem}" BasedOn="{StaticResource MenuItemStyle}">
                 <Setter Property="Header" Value="Exit"/>
                 <Setter Property="Command" Value="{Binding Mode=OneTime}"/>
             </Style>
@@ -128,7 +142,7 @@
             <!--This template is used programmatically.-->
             <ContextMenu x:Key="ContextMenuTemplate" KeyDown="contextMenuKeyDown" Margin="1"
                          ItemsSource="{Binding Source={x:Static p:Settings.Default}, Path=Menu.Entries}"
-                         MinWidth="125" MinHeight="25"
+                         MinWidth="150" MinHeight="20" FontSize="{StaticResource ApplicationFontSize}"
                          ItemContainerStyleSelector="{DynamicResource MenuItemStyleSelector}">
                 <ContextMenu.LayoutTransform>
                     <ScaleTransform ScaleX="{Binding Source={x:Static p:Settings.Default}, Path=ContextMenuScale}"
